@@ -14,6 +14,11 @@ body {
 
 main {
     text-align: center;
+    padding: 8px;
+}
+
+h1, #estado {
+    margin: 8px 0;
 }
 
 .indicador {
@@ -30,7 +35,7 @@ main {
     position: relative;
     width: 180px;
     height: 450px;
-    margin: 0 auto;
+    flex-shrink: 0;
     border: 8px solid #667383;
     background: repeating-linear-gradient(
         to top,
@@ -96,11 +101,26 @@ main {
     transform: translateX(100%);
 }
 
-.controles {
+.simulador {
     display: flex;
+    align-items: center;
     justify-content: center;
+    gap: clamp(8px, 4vw, 30px);
+}
+
+.botonera {
+    display: flex;
+    flex-direction: column;
     gap: 12px;
-    margin-top: 24px;
+    padding: 18px;
+    border: 3px solid #536173;
+    border-radius: 12px;
+    background: #273545;
+    box-shadow: 0 8px 20px #0005;
+}
+
+#abrir {
+    margin-top: 10px;
 }
 
 button {
@@ -115,4 +135,16 @@ button {
 
 button:hover {
     background: #e0eeff;
+}
+
+@media (max-width: 400px) {
+    .botonera { padding: 6px; }
+    button { padding: 12px 5px; }
+}
+
+@media (max-height: 630px) {
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .indicador { padding: 5px; margin-bottom: 6px; }
+    #estado { margin: 6px 0 0; }
+    .marco { zoom: clamp(0.55, calc((100vh - 120px) / 450px), 1); }
 }
