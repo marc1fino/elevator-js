@@ -1,5 +1,5 @@
 const cabina = document.getElementById('cabina');
-const indicador = document.getElementById('.indicador');
+const indicador = document.querySelector('.indicador');
 const estado = document.getElementById('estado');
 
 const botonArbrir = document.getElementById('abrir');
@@ -87,7 +87,32 @@ async function viajar(destino) {
         for (const planta of orden) {
             const altura = alturas[planta];
 
-            const cruzado = di
+            const cruzado = direccion === 1
+                ? posicionAnterior < altura && posicion >= altura
+                : posicionAnterior > altura && posicion <= altura;
+            
+            if (cruzado) {
+                activarFinalDeCarrera(planta);
+            }
+        }
+
+        if (posicion === alturaDestino) {
+            terminarViaje(destino);
+        } else {
+            requestAnimationFrame(animar);
         }
     }
+
+    requestAnimationFrame(animar);
+}
+
+async function terminarViaje(destino) {
+    estado.textContent = `FC${destino} activado. Abriendo puertas...`;
+    cabina.classList.add("abierta");
+
+    await esperar(tiempoPuertas);
+
+    estado.textContent = `Parado. FC${destino} activado.`;
+    ocupado = false;
+    bloquearBotones(false);
 }
